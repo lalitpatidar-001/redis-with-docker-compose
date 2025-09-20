@@ -6,7 +6,6 @@ const dotenv = require("dotenv");
 dotenv.config(); // loads .env variables into process.env
 const app = express();
 
-console.log("env", process.env.REDIS_URL)
 app.get("/user", async (req: Request, res: Response) => {
   try {
     // Check if users are cached

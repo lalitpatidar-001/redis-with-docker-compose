@@ -16,9 +16,7 @@ COPY . .
 # Build TypeScript
 RUN npm run build
 
-ENV PORT=3001
-ENV REDIS_HOST=127.0.0.1
-ENV REDIS_PORT=6379
+ENV REDIS_URL=redis://redis:6379
 
 # Expose port
 EXPOSE 3001
