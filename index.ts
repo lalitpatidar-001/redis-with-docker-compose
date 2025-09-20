@@ -1,10 +1,12 @@
 import type { Response } from "express";
 import { url } from "inspector";
 const express = require('express');
-const { connectRedis, redisClient } = require('./redis')
+const { connectRedis, redisClient } = require('./redis');
+const dotenv = require("dotenv");
+dotenv.config(); // loads .env variables into process.env
 const app = express();
 
-
+console.log("env", process.env.REDIS_URL)
 app.get("/user", async (req: Request, res: Response) => {
   try {
     // Check if users are cached
